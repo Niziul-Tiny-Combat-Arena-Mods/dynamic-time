@@ -20,6 +20,10 @@
         with another key press (default: <strong>9</strong>).
     </li>
     <li>
+        <strong>Rebindable Keys:</strong> Both keys can be changed in
+        <code>BepInEx\config\dynamic-time.cfg</code>.
+    </li>
+    <li>
         <strong>Dynamic Synchronization:</strong> Ensures the game environment adheres to the 
         current time preset when time is paused.
     </li>
@@ -56,6 +60,11 @@
 <p><strong>Changelog</strong></p>
 
 <ul>
+    <li>[1.2.0.0]
+        <ul>
+            <li>Moved the preset-cycle and timescale-toggle keys into BepInEx config;</li>
+        </ul>
+    </li>
     <li>[1.1.0.0]
         <ul>
             <li>Rebuilt for Tiny Combat Arena 0.17.2.3 and BepInEx 5.4.23.6 x64;</li>
