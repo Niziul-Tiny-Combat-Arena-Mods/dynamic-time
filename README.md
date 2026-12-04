@@ -32,26 +32,37 @@
         <a href="https://store.steampowered.com/app/1347550/Tiny_Combat_Arena/" rel="nofollow">
             Tiny Combat Arena
         </a>
-        &nbsp;(0.15.2.3) or high
+        &nbsp;(0.17.2.3) or high
     </li>
     <li>
         <a href="https://github.com/BepInEx/BepInEx/releases">
             BepInEx
         </a>
-        &nbsp;(5.4.21)&nbsp;LTS (x86) version
+        &nbsp;(5.4.23.6)&nbsp;LTS (x64) version
     </li>
 </ul>
 
 <p><strong>Installation</strong></p>
 
 <ol>
-    <li>Extract the "dynamic-time.dll" file from the .rar archive;</li>
+    <li>Extract the "dynamic-time.dll" file from the .zip archive;</li>
     <li>Place the extracted file in your "BepInEx\plugins" folder;</li>
+    <li>
+        On Linux/Proton, set the launch option
+        <code>WINEDLLOVERRIDES="winhttp=n,b" %command%</code>.
+    </li>
 </ol>
 
 <p><strong>Changelog</strong></p>
 
 <ul>
+    <li>[1.1.0.0]
+        <ul>
+            <li>Rebuilt for Tiny Combat Arena 0.17.2.3 and BepInEx 5.4.23.6 x64;</li>
+            <li>Fixed preset cycling and time comparison;</li>
+            <li>Added null checks for the environment;</li>
+        </ul>
+    </li>
     <li>[0.1.0.0]
         <ul>
             <li>Initial release;</li>

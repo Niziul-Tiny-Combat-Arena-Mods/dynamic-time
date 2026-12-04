@@ -1,14 +1,12 @@
 ﻿using BepInEx;
-using UnityEngine;
-using Falcon.World;
 using Falcon.Game2.UI;
+using Falcon.World;
 using System.Collections.Generic;
+using UnityEngine;
 
 namespace dynamic_time;
 
-[BepInPlugin(MyPluginInfo.PLUGIN_GUID,
-             MyPluginInfo.PLUGIN_NAME,
-             MyPluginInfo.PLUGIN_VERSION)]
+[BepInPlugin("dynamic-time", "Dynamic Time", "1.1.0")]
 [BepInProcess("Arena.exe")]
 public class Plugin : BaseUnityPlugin
 {
@@ -18,67 +16,53 @@ public class Plugin : BaseUnityPlugin
 
     private void Awake()
     {
-        currentTimeOfDay
-            = TimeOfDay.Dawn;
+        currentTimeOfDay = TimeOfDay.Dawn;
 
-        timeOfDayPresets
-            = new Dictionary<TimeOfDay, float>
+        timeOfDayPresets = new Dictionary<TimeOfDay, float>
         {
-            {
-                TimeOfDay.Dawn,
-                6f
-            },
-            {
-                TimeOfDay.Morning,
-                9f
-            },
-            {
-                TimeOfDay.Noon,
-                12f
-            },
-            {
-                TimeOfDay.Afternoon,
-                15f
-            },
-            {
-                TimeOfDay.Evening,
-                17.75f
-            },
-            {
-                TimeOfDay.Night,
-                22f
-            }
+            { TimeOfDay.Dawn, 6f },
+            { TimeOfDay.Morning, 9f },
+            { TimeOfDay.Noon, 12f },
+            { TimeOfDay.Afternoon, 15f },
+            { TimeOfDay.Evening, 17.75f },
+            { TimeOfDay.Night, 22f }
         };
     }
 
-    void Update()
+    private void Update()
     {
-        if (SingletonMonobehaviour<QuickMissionBuilder>.Instance != null)
+        // Only run while the quick mission builder is open, as before.
+        if (SingletonMonobehaviour<QuickMissionBuilder>.Instance == null)
         {
-            if (Environment.Instance.TODTimespan.Hours != timeOfDayPresets[currentTimeOfDay]
-                &&
-                Environment.Instance.Timescale == 0f)
-            {
-                Environment.Instance.SetTimeOfDayPreset(currentTimeOfDay);
-            }
+            return;
+        }
 
-            if (Input.GetKeyUp(KeyCode.Alpha0))
-            {
-                currentTimeOfDay
-                    = (int)currentTimeOfDay++ < 5 ? currentTimeOfDay : currentTimeOfDay = 0;
-            }
+        var environment = Environment.Instance;
 
-            if (Input.GetKeyUp(KeyCode.Alpha9))
+        if (environment == null)
+        {
+            return;
+        }
+
+        if (environment.Timescale == 0f)
+        {
+            float targetHours = timeOfDayPresets[currentTimeOfDay];
+
+            // TimeSpan.Hours truncates, so compare TotalHours with a tolerance.
+            if (Mathf.Abs((float)environment.TODTimespan.TotalHours - targetHours) > 0.01f)
             {
-                if (Environment.Instance.Timescale == 0f)
-                {
-                    Environment.Instance.Timescale = 48f;
-                }
-                else
-                {
-                    Environment.Instance.Timescale = 0f;
-                }
+                environment.SetTimeOfDayPreset(currentTimeOfDay);
             }
+        }
+
+        if (Input.GetKeyUp(KeyCode.Alpha0))
+        {
+            currentTimeOfDay = (TimeOfDay)(((int)currentTimeOfDay + 1) % 6);
+        }
+
+        if (Input.GetKeyUp(KeyCode.Alpha9))
+        {
+            environment.Timescale = environment.Timescale == 0f ? 48f : 0f;
         }
     }
 }
